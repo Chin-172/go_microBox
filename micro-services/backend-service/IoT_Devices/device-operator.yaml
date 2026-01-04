@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: device-operator
+  # namespace: iot-device
+  namespace: default #指向跟MQTT Broker 同一個namespace 下
+  labels:
+    app: mqtt-publisher
+  
+spec:
+  selector:
+    matchLabels:
+      app: mqtt-publisher
+  template:
+    metadata:
+      labels:
+        app: mqtt-publisher
+      annotations:                       # Prometheus Settings            
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+    spec:
+      containers:
+      - name: publisher
+        image: alpine/socat:latest # 輕量級 Linux 鏡像
+        command: ["/bin/sh", "-c"]
+        args:
+        - |
+          # Install MQTT Client
+          apk add --no-cache mosquitto-clients
+
+          echo "Start to publish MQTT message"
+
+          # 使用自定義的service 名稱
+          BROKER="emqx-svc"
+          PORT="1883"
+          IP=$(hostname -i | awk '{print $1}')
+          echo "IP: ${IP}"
+          # 測試連接
+          echo "測試連接..."
+          if mosquitto_pub -h "${BROKER}" -p "${PORT}" \
+             -t "test/connection" -m "ping" -q 0; then
+            echo "✅ 連接成功"
+          else
+            echo "❌ 連接失敗，等待重試..."
+            sleep 5
+          fi
+          
+          count=1
+          while true; do
+            message="$count Say Hello - $(date)"
+            mosquitto_pub \
+            -h "${BROKER}" \
+            -p "${PORT}" \
+            -t "device-operator/${IP}" \
+            -m "$message" \
+            -q 1
+            count=$((count + 1))
+            echo "✅ 發送成功 ${message}"
+            sleep 10  # 每10秒發送一次
+
+            if [ $count -gt 10 ]; then
+              break
+            fi
+          done
+          echo "✅ EMQX結束"
+
+
