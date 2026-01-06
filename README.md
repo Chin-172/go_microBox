@@ -1,5 +1,13 @@
 # MicroBox
+![alt text](project-map.png)
 
+MicroBox 是一個實作可觀測性資訊的專題, 透過k8s 技術的應用把相關技術重點化並結合成一個容易理解的專案架構。應用概念從IoT出發, 透過獲取硬件數據並加以處理後, 系統會透過數據分析判斷哪些數據需要保存、捨棄及傳送警告提示等。因此在本專案裡會搭配Prometheus 以及 Grafana 的工具來呈現可觀測性數據的應用, 而後端服務會專注於使用Golang 來編寫services等的程式。
+## 開始
+
+### 啟用kubectl
+```bash
+minikube start
+```
 ## MQTT
 ![alt text](mqtt-intro.png)
 ### 概念
