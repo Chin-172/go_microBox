@@ -1,6 +1,5 @@
 # MicroBox
 ![alt text](project-map.png)
-
 MicroBox 模擬了在一個k8s的cluster 環境下, IoT 裝置的資源分配以及如何實現Node的規劃。在這專案中會模擬在實際環境下不同區域的IoT裝置如何透過MQTT 技術傳送數據至Server 中,並且在server 裡如何實現了資源監控以及定期備份的功能。
 
 ### 應用指南
