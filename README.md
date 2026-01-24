@@ -1,7 +1,15 @@
 # MicroBox
 ![alt text](project-map.png)
 
-MicroBox 是一個實作可觀測性資訊的專題, 透過k8s 技術的應用把相關技術重點化並結合成一個容易理解的專案架構。應用概念從IoT出發, 透過獲取硬件數據並加以處理後, 系統會透過數據分析判斷哪些數據需要保存、捨棄及傳送警告提示等。因此在本專案裡會搭配Prometheus 以及 Grafana 的工具來呈現可觀測性數據的應用, 而後端服務會專注於使用Golang 來編寫services等的程式。
+MicroBox 模擬了在一個k8s的cluster 環境下, IoT 裝置的資源分配以及如何實現Node的規劃。在這專案中會模擬在實際環境下不同區域的IoT裝置如何透過MQTT 技術傳送數據至Server 中,並且在server 裡如何實現了資源監控以及定期備份的功能。
+
+### 應用指南
+專案中主要使用了k8s的幾個核心概念以及資源應用
+1. Node <- 分別代表著現實環境中的地區
+2. Pod <- 代表了各個主要角色的應用 (包括IoT Device, Prometheus, Grafana 以及 MQTT)
+3. DaemonSet <- 以DeamonSet的概念優化建立Node時所需要的前置部署
+4. StatefulSet <- 以StatefulSet的概念建立資料庫系統
+5. Controller Operator <- 監控資源的變化以及建立排程工作
 ## 開始
 
 ### 啟用kubectl
